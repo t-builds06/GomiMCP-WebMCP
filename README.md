@@ -6,6 +6,11 @@ GomiMCP is a static WebMCP demo for an OpenAI WebMCP hackathon concept. It demon
 
 **Important:** Midori City and Aoba City are fictional. Their test rules are derived from official municipal open-data CSVs, but must not be used as real-world disposal advice. See [data sources](docs/DATA_SOURCES.md).
 
+## Links
+
+- [Live Demo](https://t-builds06.github.io/GomiMCP-WebMCP/)
+- [Demo Video](https://youtu.be/_lqlJrQn-b4)
+
 ## MVP
 
 - Switch between Midori City / Aoba City.
@@ -17,6 +22,20 @@ GomiMCP is a static WebMCP demo for an OpenAI WebMCP hackathon concept. It demon
 - Never guess when item resolution is ambiguous or not found.
 - Block automatic pickup preparation for high-risk items.
 - Require a visible human confirmation click before a demo bulky-waste action is marked confirmed.
+
+## Judge Test
+
+Open the live demo in the ChatGPT desktop app’s built-in browser, then send:
+
+> 来週引っ越します。あおば市で、コンビニで買った透明な雨の日に使うやつが10本、寝るとき床に敷く寝具、スマホを外で充電する持ち運びの電池を処分したいです。危険なものは勝手に処理せず、それ以外は必要な申込準備まで進めてください。
+
+Expected WebMCP trace:
+
+- `resolve_item ×3`
+- `get_disposal_rule ×3`
+- `prepare_bulky_pickup ×2`
+
+The mobile power bank must stop at `manual_review_required`. The umbrellas and futon must stop at the Human Confirmation Gate without automatic confirmation.
 
 ## Run locally
 
@@ -36,7 +55,7 @@ For local WebMCP testing in Chrome, enable the WebMCP testing flag / supported o
 npm test
 ```
 
-The 14-case suite covers quantity and contents conditions, both cities, ambiguity, not-found behavior, non-fabricated collection days, and high-risk blocking.
+The 15-case suite covers quantity and contents conditions, both cities, ambiguity, not-found behavior, non-fabricated collection days, and high-risk blocking.
 
 ## Refresh source data
 
