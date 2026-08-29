@@ -1,0 +1,11 @@
+{
+  "format": "gzip-json",
+  "file": "midori.json.gz",
+  "municipality": {
+    "id": "midori",
+    "name_ja": "みどり市",
+    "name_en": "Midori City"
+  },
+  "version": "2026-08-29",
+  "item_count": 3718
+}

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="GomiMCP — municipality-declared waste rules exposed as WebMCP tools." />
+  <title>GomiMCP — Same item. Different city. One interface.</title>
+  <link rel="stylesheet" href="./styles.css?v=20260829-judge" />
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="#">GomiMCP</a>
+      <span class="status-pill" id="webmcp-status">Checking WebMCP…</span>
+    </nav>
+    <div class="hero-copy">
+      <p class="eyebrow">LOCAL RULES × AI AGENTS</p>
+      <h1>Same item.<br />Different city.<br /><span>One interface.</span></h1>
+      <p class="lede">自治体が宣言し、AIが通訳し、人間が決める。画面操作の推測ではなく、サイト自身が構造化されたルールをエージェントに公開します。</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="workspace" aria-labelledby="demo-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">INTERACTIVE DEMO</p>
+          <h2 id="demo-title">Official test-rule demo</h2>
+        </div>
+        <p class="demo-note"><strong>架空自治体向けテストルール</strong>です。</p>
+      </div>
+
+      <section class="judge-demo" aria-labelledby="judge-demo-title">
+        <div class="judge-demo-intro">
+          <p class="eyebrow">JUDGE DEMO</p>
+          <h3 id="judge-demo-title">One messy request. AI understands it. Local rules stay deterministic.</h3>
+          <p>曖昧な言い方をChatGPTが品目・数量へ意味変換し、GomiMCPは公式ルールだけを決定論的に返します。右側には実際に呼ばれたWebMCP toolだけを表示します。</p>
+          <button id="run-judge-demo" class="primary" type="button">Run Judge Demo</button>
+          <div id="judge-prompt" class="judge-prompt" hidden>
+            <div class="prompt-head">
+              <strong>Send this to ChatGPT</strong>
+              <span id="copy-status" aria-live="polite"></span>
+            </div>
+            <p id="judge-prompt-text">来週引っ越します。あおば市で、コンビニで買った透明な雨の日に使うやつが10本、寝るとき床に敷く寝具、スマホを外で充電する持ち運びの電池を処分したいです。危険なものは勝手に処理せず、それ以外は必要な申込準備まで進めてください。</p>
+          </div>
+        </div>
+
+        <aside class="activity-panel" aria-labelledby="activity-title">
+          <div class="activity-head">
+            <div>
+              <p class="eyebrow">LIVE WEBMCP TRACE</p>
+              <h3 id="activity-title">Agent activity</h3>
+            </div>
+            <span class="live-badge"><i></i> REAL CALLS ONLY</span>
+          </div>
+          <div id="activity-empty" class="activity-empty">Run the judge demo, then send the prompt from ChatGPT.</div>
+          <div id="activity-summary" class="activity-summary" hidden aria-live="polite"></div>
+          <ol id="activity-timeline" class="activity-timeline" hidden></ol>
+        </aside>
+      </section>
+
+      <div class="controls">
+        <label>
+          <span>Municipality</span>
+          <select id="municipality" aria-label="自治体を選択">
+            <option value="midori">Midori City / みどり市</option>
+            <option value="aoba">Aoba City / あおば市</option>
+          </select>
+        </label>
+        <div class="current-city">Current: <strong id="city-name">Midori City</strong></div>
+      </div>
+
+      <div class="ask-panel">
+        <label for="item-query">Ask about an item</label>
+        <div class="ask-row">
+          <input id="item-query" value="傘を捨てたい" autocomplete="off" />
+          <button id="check-rule" class="primary" aria-label="公式ルールを確認">Check official rule</button>
+        </div>
+        <button id="prepare-pickup" class="secondary" hidden>Prepare bulky pickup</button>
+      </div>
+
+      <article id="result-card" class="result-card" hidden aria-live="polite"></article>
+    </section>
+
+    <section class="proof-grid" aria-label="GomiMCP principles">
+      <article><span>01</span><h3>Municipality declares</h3><p>ルールは自治体側の構造化データから返す。AIに規則を生成させない。</p></article>
+      <article><span>02</span><h3>Agent interprets</h3><p>自然言語を品目・数量・条件へ分解し、同じtool contractへ落とす。</p></article>
+      <article><span>03</span><h3>Human decides</h3><p>予約など拘束力のある操作は、確認UIで人間が明示的に確定する。</p></article>
+    </section>
+
+    <section class="tools-section">
+      <p class="eyebrow">WEBMCP TOOLS</p>
+      <div class="tool-list">
+        <code>resolve_item</code>
+        <code>get_disposal_rule</code>
+        <code>prepare_bulky_pickup</code>
+      </div>
+      <p class="manifesto">Agent speaks. <strong>The page proves.</strong></p>
+    </section>
+  </main>
+
+  <dialog id="confirm-dialog" class="confirm-dialog">
+    <form method="dialog">
+      <p class="eyebrow">HUMAN CONFIRMATION GATE</p>
+      <h2>粗大ごみ申込（デモ）</h2>
+      <div id="confirm-body"></div>
+      <div class="dialog-actions">
+        <button type="button" id="cancel-confirm" class="secondary">キャンセル</button>
+        <button type="button" id="confirm-action" class="primary">この内容で確定</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" hidden role="status"></div>
+
+  <script type="module" src="./app.js?v=20260829-judge3"></script>
+  <script type="module" src="./webmcp.js?v=20260829-judge3"></script>
+</body>
+</html>

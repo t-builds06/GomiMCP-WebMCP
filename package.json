@@ -1,0 +1,13 @@
+{
+  "name": "gomimcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "python3 -m http.server 4173",
+    "test": "node --test",
+    "import:aoba": "node scripts/import-aoba.mjs",
+    "import:midori": "node scripts/import-midori.mjs",
+    "import:data": "npm run import:aoba && npm run import:midori"
+  }
+}

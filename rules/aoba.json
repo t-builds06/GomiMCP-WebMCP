@@ -1,0 +1,11 @@
+{
+  "format": "gzip-json",
+  "file": "aoba.json.gz",
+  "municipality": {
+    "id": "aoba",
+    "name_ja": "あおば市",
+    "name_en": "Aoba City"
+  },
+  "version": "2026-08-29",
+  "item_count": 977
+}
